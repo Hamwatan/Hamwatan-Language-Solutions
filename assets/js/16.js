@@ -1,0 +1,1 @@
+document.querySelectorAll('#contact [data-cfg="email"]').forEach(function(e){var t=e.textContent;if(t.indexOf("@")>-1){e.innerHTML=t.replace("@","@<wbr>");}});
