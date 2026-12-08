@@ -9,9 +9,9 @@
     if(anchor){ var el=document.getElementById(anchor); if(el) el.scrollIntoView({block:'start'}); }
     else window.scrollTo({top:0,behavior:'auto'});
   }
-  var CLEAN_OF={home:'/',services:'/services/',price:'/price/',hire:'/interpretation/',translate:'/translation/',ondemand:'/on-demand/',partnership:'/partners/',career:'/career/',contact:'/contact/',quote:'/quote/',shop:'/shop/',blog:'/blog/',map:'/map/',policy:'/policy/'};
+  var CLEAN_OF={home:'index.html',services:'services.html',price:'price.html',hire:'interpretation.html',translate:'translation.html',ondemand:'on-demand.html',partnership:'partners.html',career:'career.html',contact:'contact.html',quote:'quote.html',shop:'shop.html',blog:'blog.html',map:'map.html',policy:'policy.html'};
   function route(){
-    var base=location.pathname.replace(/index\.html$/,''); if(base.charAt(base.length-1)!=='/') base+='/';
+    var seg=location.pathname.split('/').pop()||'index.html'; if(seg.indexOf('.')<0) seg+='.html'; var base=seg;
     var h=(location.hash||'').replace('#','').replace(/^\//,'');
     if(Object.prototype.hasOwnProperty.call(CLEAN_OF,h) && CLEAN_OF[h]!==base){ location.replace(CLEAN_OF[h]); return; }
     var pathPage=''; for(var k in CLEAN_OF){ if(CLEAN_OF[k]===base) pathPage=k; }

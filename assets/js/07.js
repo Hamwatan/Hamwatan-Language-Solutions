@@ -223,7 +223,7 @@ function listHTML(){
 function detailHTML(s){
   var r=RATE[s[0]], c=s[1], tx=(L()==='en')?{sum:s[6],who:s[7],steps:s[8],note:s[9]}:STX[s[0]][L()];
   var steps=tx.steps.map(function(x,i){return '<li><span>'+(i+1)+'</span><p>'+x+'</p></li>';}).join('');
-  return '<div class="sd"><a class="sd-back" href="/translation/">‹ '+X('det_back','All services')+'</a>'
+  return '<div class="sd"><a class="sd-back" href="translation.html">‹ '+X('det_back','All services')+'</a>'
    +'<div class="sd-top"><span class="scat-ic big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICON[c]+'</svg></span>'
    +'<div><small>'+tCat(c)+'</small><h2>'+tTitle(s)+'</h2>'+statusChip(s[2])+'</div></div>'
    +'<p class="sd-sum">'+tx.sum+'</p>'+priceBlock(s[0])
